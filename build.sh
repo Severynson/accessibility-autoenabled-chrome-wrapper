@@ -13,12 +13,20 @@ echo "==> Cleaning build/"
 rm -rf build/
 mkdir -p "${MACOS}" "${RESOURCES}"
 
-echo "==> Compiling Swift source..."
+echo "==> Compiling Swift source (universal binary)..."
+SDK="$(xcrun --show-sdk-path)"
 swiftc Sources/main.swift \
-    -o "${MACOS}/${BUNDLE_ID}" \
-    -sdk "$(xcrun --show-sdk-path)" \
-    -framework Cocoa \
-    -O
+    -o "${MACOS}/${BUNDLE_ID}_arm64" \
+    -sdk "$SDK" -target arm64-apple-macosx12.0 \
+    -framework Cocoa -O
+swiftc Sources/main.swift \
+    -o "${MACOS}/${BUNDLE_ID}_x86_64" \
+    -sdk "$SDK" -target x86_64-apple-macosx12.0 \
+    -framework Cocoa -O
+lipo -create -output "${MACOS}/${BUNDLE_ID}" \
+    "${MACOS}/${BUNDLE_ID}_arm64" \
+    "${MACOS}/${BUNDLE_ID}_x86_64"
+rm "${MACOS}/${BUNDLE_ID}_arm64" "${MACOS}/${BUNDLE_ID}_x86_64"
 
 echo "==> Copying Info.plist..."
 cp Info.plist "${CONTENTS}/Info.plist"
