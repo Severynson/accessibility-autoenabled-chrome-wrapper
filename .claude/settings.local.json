@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p /Users/severynkurach/Documents/Programming/accessibility-autoenabled-chrome-wrapper/Sources)",
+      "Bash(mkdir -p /Users/severynkurach/Documents/Programming/accessibility-autoenabled-chrome-wrapper/Resources)",
+      "Bash(chmod +x /Users/severynkurach/Documents/Programming/accessibility-autoenabled-chrome-wrapper/build.sh)",
+      "Bash(chmod +x /Users/severynkurach/Documents/Programming/accessibility-autoenabled-chrome-wrapper/package-dmg.sh)",
+      "Bash(./build.sh *)",
+      "Bash(open \"build/Chrome \\(accessibility\\).app\")",
+      "Bash(./package-dmg.sh *)"
+    ]
+  }
+}
